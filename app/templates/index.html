@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% set title = "LeetCode GPT Solver" %}
+
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+  <section class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg shadow-black/30">
+    <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">Solve by slug</h1>
+    <p class="text-slate-300 mt-2">
+      Enter a LeetCode <span class="font-mono text-slate-200">titleSlug</span> like <span class="font-mono">two-sum</span>.
+      The app fetches the statement, then generates a Python solution draft using GPT.
+    </p>
+
+    <form class="mt-6 space-y-4" action="/solve" method="post">
+      <div>
+        <label class="text-sm text-slate-300">Problem slug</label>
+        <input name="slug" required placeholder="e.g., two-sum"
+               class="mt-2 w-full rounded-2xl bg-slate-900/60 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-400" />
+        <div class="text-xs text-slate-400 mt-2">
+          Tip: URL looks like <span class="font-mono">/problems/two-sum/</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- <div>
+          <label class="text-sm text-slate-300">OpenAI model</label>
+          <!-- <input name="model" value="{{ default_model }}" placeholder="e.g., gpt-4o-mini"
+                 class="mt-2 w-full rounded-2xl bg-slate-900/60 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-400" /> -->
+        </div> -->
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <div class="text-sm font-semibold">What you get</div>
+          <ul class="text-xs text-slate-300 mt-2 space-y-1 list-disc list-inside">
+            <li>Generated Python solution (copy-ready)</li>
+            <li>Short explanation</li>
+            <li>Optional local test runner</li>
+            <li>Saved history + analytics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-sm text-slate-300">Custom tests (optional)</label>
+        <textarea name="user_tests" rows="8" placeholder="Example:\ns = Solution()\nprint(s.twoSum([2,7,11,15], 9))"
+          class="mt-2 w-full rounded-2xl bg-slate-900/60 border border-white/10 px-4 py-3 font-mono text-sm outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+        <div class="text-xs text-slate-400 mt-2">
+          We run your tests locally with a short timeout.
+        </div>
+      </div>
+
+      <button class="w-full rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-semibold py-3 transition">
+        Generate solution
+      </button>
+    </form>
+  </section>
+
+  <aside class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg shadow-black/30">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold">How it works</h2>
+      <span class="text-xs text-slate-400">Pipeline</span>
+    </div>
+    <ol class="mt-4 space-y-3 text-slate-200">
+      <li class="flex gap-3">
+        <div class="w-8 h-8 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center">1</div>
+        <div><div class="font-semibold">Fetch</div><div class="text-sm text-slate-300">Pull statement via LeetCode GraphQL.</div></div>
+      </li>
+      <li class="flex gap-3">
+        <div class="w-8 h-8 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center">2</div>
+        <div><div class="font-semibold">Prompt</div><div class="text-sm text-slate-300">Strict prompt for correctness + efficiency.</div></div>
+      </li>
+      <li class="flex gap-3">
+        <div class="w-8 h-8 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center">3</div>
+        <div><div class="font-semibold">Generate</div><div class="text-sm text-slate-300">GPT returns code + explanation.</div></div>
+      </li>
+      <li class="flex gap-3">
+        <div class="w-8 h-8 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center">4</div>
+        <div><div class="font-semibold">Test</div><div class="text-sm text-slate-300">Run your custom tests locally (optional).</div></div>
+      </li>
+      <li class="flex gap-3">
+        <div class="w-8 h-8 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center">5</div>
+        <div><div class="font-semibold">Log</div><div class="text-sm text-slate-300">Save result + analytics to SQLite.</div></div>
+      </li>
+    </ol>
+
+    <div class="mt-6 rounded-2xl bg-slate-900/40 border border-white/10 p-4">
+      <div class="text-sm font-semibold">Important</div>
+      <p class="text-sm text-slate-300 mt-2">
+        This app does <span class="font-semibold">not</span> auto-submit for you. Use it to learn,
+        then submit manually on LeetCode.
+      </p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

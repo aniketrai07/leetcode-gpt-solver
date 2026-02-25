@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% set title = "History" %}
+
+{% block content %}
+<div class="flex items-end justify-between gap-4 flex-wrap">
+  <div>
+    <div class="text-sm text-slate-400">Logs</div>
+    <h1 class="text-2xl md:text-3xl font-semibold">History</h1>
+    <div class="text-slate-300 mt-2 text-sm">Last 50 runs are stored in SQLite.</div>
+  </div>
+  <a class="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10" href="/">New solve</a>
+</div>
+
+<div class="mt-6 overflow-x-auto rounded-3xl border border-white/10 bg-white/5">
+  <table class="min-w-full text-sm">
+    <thead class="text-slate-300 bg-white/5">
+      <tr>
+        <th class="text-left px-4 py-3">Time</th>
+        <th class="text-left px-4 py-3">Slug</th>
+        <th class="text-left px-4 py-3">Title</th>
+        <th class="text-left px-4 py-3">Diff</th>
+        <th class="text-left px-4 py-3">Status</th>
+        <th class="text-left px-4 py-3">Tokens</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for x in rows %}
+      <tr class="border-t border-white/10 hover:bg-white/5">
+        <td class="px-4 py-3 text-slate-400">{{ x.created_at }}</td>
+        <td class="px-4 py-3 font-mono">{{ x.slug }}</td>
+        <td class="px-4 py-3">{{ x.title or "-" }}</td>
+        <td class="px-4 py-3">{{ x.difficulty or "-" }}</td>
+        <td class="px-4 py-3">
+          {% if x.status == "ok" %}
+            <span class="text-emerald-300 font-semibold">OK</span>
+          {% else %}
+            <span class="text-red-300 font-semibold">ERROR</span>
+          {% endif %}
+        </td>
+        <td class="px-4 py-3 text-slate-300">{{ x.total_tokens or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

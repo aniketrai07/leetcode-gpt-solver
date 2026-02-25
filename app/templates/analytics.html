@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% set title = "Analytics" %}
+
+{% block content %}
+<div class="flex items-end justify-between gap-4 flex-wrap">
+  <div>
+    <div class="text-sm text-slate-400">Insights</div>
+    <h1 class="text-2xl md:text-3xl font-semibold">Analytics</h1>
+    <div class="text-slate-300 mt-2 text-sm">Local summary from your saved runs.</div>
+  </div>
+  <a class="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10" href="/">New solve</a>
+</div>
+
+<div class="grid md:grid-cols-4 gap-4 mt-6">
+  <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+    <div class="text-sm text-slate-400">Total runs</div>
+    <div class="text-3xl font-semibold mt-1">{{ total }}</div>
+  </div>
+  <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+    <div class="text-sm text-slate-400">Success</div>
+    <div class="text-3xl font-semibold mt-1 text-emerald-300">{{ ok }}</div>
+  </div>
+  <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+    <div class="text-sm text-slate-400">Errors</div>
+    <div class="text-3xl font-semibold mt-1 text-red-300">{{ err }}</div>
+  </div>
+  <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+    <div class="text-sm text-slate-400">Total tokens</div>
+    <div class="text-3xl font-semibold mt-1">{{ tokens }}</div>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6 mt-8">
+  <section class="rounded-3xl border border-white/10 bg-white/5 p-6">
+    <h2 class="text-xl font-semibold">Runs by difficulty</h2>
+    <div class="mt-4 space-y-3">
+      {% for k,v in by_diff.items() %}
+      <div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-200">{{ k }}</span>
+          <span class="text-slate-400">{{ v }}</span>
+        </div>
+        <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+          <div class="h-2 rounded-full bg-indigo-400/70" style="width: {{ (v / (total or 1) * 100) | round(1) }}%"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="rounded-3xl border border-white/10 bg-white/5 p-6">
+    <h2 class="text-xl font-semibold">Top slugs</h2>
+    <div class="mt-4 space-y-3">
+      {% for s,c in top_slugs %}
+      <div class="flex items-center justify-between rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+        <div class="font-mono text-slate-200">{{ s }}</div>
+        <div class="text-slate-400 text-sm">{{ c }} runs</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
